@@ -221,12 +221,13 @@ def emblem(cv, kind, cx, cy, w, h):
     if kind == 0:  # diplomacy: a quad of squares, the fourth stepping out
         s = 30
         gap = 10
-        total = 4 * s + 3 * gap
+        step = 16  # extra gap before the square that leaves the group
+        total = 4 * s + 3 * gap + step
         x0 = cx - total // 2
         y0 = cy - s // 2
         for i in range(3):
             cv.fill_rect(x0 + i * (s + gap), y0, s, s, INK)
-        cv.rect(x0 + 3 * (s + gap), y0 + 16, s, s, RED, 3)
+        cv.rect(x0 + 3 * (s + gap) + step, y0, s, s, RED, 3)
     elif kind == 1:  # humanitarian: globe with a cross of aid
         cv.circle(cx, cy, 28, INK)
         cv.fill_rect(cx - 28, cy - 2, 56, 4, RED)
